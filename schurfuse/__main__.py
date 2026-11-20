@@ -17,7 +17,7 @@ def main():
     sub=p.add_subparsers(dest="command",required=True)
     fit=sub.add_parser("train")
     fit.add_argument("--train",type=Path,required=True)
-    fit.add_argument("--dataset",choices=("mustardpp","urfunny","sims"),required=True)
+    fit.add_argument("--dataset",choices=("mustard","mustardpp","urfunny","sims"),required=True)
     fit.add_argument("--seed",type=int,default=42)
     fit.add_argument("--device",default="cpu")
     fit.add_argument("--output",type=Path,required=True)

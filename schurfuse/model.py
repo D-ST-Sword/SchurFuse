@@ -4,8 +4,8 @@ from . import core
 
 class SchurFuse:
     def __init__(self, dataset="mustardpp", seed=42, device="cpu"):
-        if dataset not in ("mustardpp", "urfunny", "sims"):
-            raise ValueError("dataset must be mustardpp, urfunny, or sims")
+        if dataset not in ("mustard", "mustardpp", "urfunny", "sims"):
+            raise ValueError("dataset must be mustard, mustardpp, urfunny, or sims")
         self.dataset, self.seed, self.device = dataset, seed, device
         self.regression = dataset == "sims"
 
@@ -86,3 +86,34 @@ class SchurFuse:
         return dict(correction=delta,precision_increment=float(B*B),
                     information=float(.5*np.log1p(B*B/J)),task_sensitivity=float(B),
                     error_variance=float(variance))
+
+    def rank_sources(self, existing=(3,), candidates=None):
+        """Return (index, information) pairs, highest first; ties use index order.
+
+        This ranking is fixed by the fitted geometry, not by query labels or
+        individual examples. An empty candidate set returns an empty list.
+        """
+        existing = tuple(existing)
+        if candidates is None:
+            candidates = tuple(j for j in range(4) if j not in existing)
+        candidates = tuple(candidates)
+        if len(set(candidates)) != len(candidates):
+            raise ValueError("Candidate indices must be unique")
+        self.state(np.zeros((1,4)), existing)
+        values = [(j, self.innovation(np.zeros((1,4)), existing, j)["information"])
+                  for j in candidates]
+        return sorted(values, key=lambda item: (-item[1], item[0]))
+
+    def query(self, observations, existing=(3,), added=2):
+        """Return information, raw-state correction, and calibrated predictions.
+
+        Both predictions retain the full-model calibration. The correction is
+        in latent-state units, not the difference of calibrated predictions.
+        """
+        existing = tuple(existing)
+        result = self.innovation(observations, existing, added)
+        before, _ = self.state(observations, existing)
+        result.update(state_before=before, state_after=before+result["correction"],
+                      prediction_before=self.predict_scores(observations, existing),
+                      prediction_after=self.predict_scores(observations, existing+(added,)))
+        return result
