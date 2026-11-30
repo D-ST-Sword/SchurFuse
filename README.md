@@ -6,7 +6,7 @@
 
 **Yiwen Wang · Jiahao Qin**
 
-[Method](#method) · [Data](#data) · [Training](#training) · [Conditional Queries](#conditional-queries) · [MUStARD Protocol](docs/original_mustard.md)
+[Method](#method) · [Training](#training) · [Conditional Queries](#conditional-queries) · [Protocol](docs/protocol.md) · [Citation](#citation)
 
 </div>
 
@@ -14,17 +14,27 @@ The strongest standalone predictor need not provide the most useful correction t
 
 ## Method
 
-<p align="center"><img src="assets/overview.png" width="900" alt="SchurFuse model and training procedure"></p>
+<p align="center"><a href="assets/overview.pdf"><img src="assets/overview.png" width="900" alt="SchurFuse: four kernel predictions, cross-fitted error geometry, and conditional innovation queries"></a></p>
 
 The same fitted model provides the fused score, conditional precision increments, and signed corrections for individual examples. The implementation covers kernel observers, cross-fitting, shrinkage covariance, task calibration, and evaluation.
+
+| Component | Entry point |
+| --- | --- |
+| Kernel predictors, residual covariance, calibration and metrics | [`schurfuse/core.py`](schurfuse/core.py) |
+| Full fusion, predictor subsets and conditional queries | [`schurfuse/model.py`](schurfuse/model.py) |
+| Training and evaluation commands | [`schurfuse/__main__.py`](schurfuse/__main__.py) |
+| Original-MUStARD pooled-fold evaluation | [`examples/evaluate_mustard.py`](examples/evaluate_mustard.py) |
 
 ## Installation
 
 ```bash
+git clone https://github.com/D-ST-Sword/SchurFuse.git
+cd SchurFuse
 python -m pip install -e .
+python -m schurfuse --help
 ```
 
-CPU execution is supported. CUDA accelerates kernel construction; the support-vector solvers run on the CPU.
+Use Python 3.10 or later. CPU execution is supported. CUDA accelerates kernel construction; the support-vector solvers run on the CPU.
 
 ## Data
 
@@ -41,6 +51,8 @@ Use prepared `.npz` files with aligned rows:
 Source datasets: [MUStARD++](https://github.com/cfiltnlp/MUStARD_Plus_Plus), [UR-FUNNY](https://github.com/ROC-HCI/UR-FUNNY), [CH-SIMS](https://github.com/thuiar/MMSA), and [original MUStARD](https://github.com/soujanyaporia/MUStARD). This repository contains SchurFuse code, tests, documentation and architecture artwork, not baseline implementations, datasets or checkpoints.
 
 Use the manuscript's text encoders and data partitions. Acoustic and visual sequences are summarized by temporal mean and standard deviation, excluding padded frames. Training-only standardization and sample normalization are handled by the model. Binary targets are -1/+1; CH-SIMS uses continuous targets in [-1,1].
+
+The [data and fitting protocol](docs/protocol.md) gives input widths, partition sizes, hyperparameters and metric boundaries. Prepared features must be obtained separately from the dataset providers; this package starts from those features.
 
 ## Training
 
@@ -86,6 +98,8 @@ Binary decisions include zero for MUStARD++, original MUStARD and UR-FUNNY. CH-S
 python -m unittest discover -s tests -v
 ```
 
+Tests use small synthetic inputs, without dataset downloads or GPU access. They cover Schur identities, source queries, coordinate invariance, metric boundaries, model serialization, command-line training/evaluation and five-fold pooling. See [verification notes](docs/verification.md).
+
 ## Citation
 
 ```bibtex
@@ -96,5 +110,7 @@ python -m unittest discover -s tests -v
   note = {Manuscript}
 }
 ```
+
+The arXiv identifier will be added after announcement. Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
 Correspondence: jiahao.qin19@gmail.com

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the SchurFuse manuscript when using this implementation."
+type: software
+title: "SchurFuse: Schur Innovation Geometry for Multimodal Fusion"
+version: 0.1.0
+authors:
+  - family-names: Wang
+    given-names: Yiwen
+    orcid: "https://orcid.org/0009-0006-0861-5466"
+  - family-names: Qin
+    given-names: Jiahao
+    orcid: "https://orcid.org/0000-0002-0551-4647"
+    email: jiahao.qin19@gmail.com
+repository-code: "https://github.com/D-ST-Sword/SchurFuse"
+preferred-citation:
+  type: unpublished
+  title: "When the Stronger Predictor Adds Less: Schur Innovation Geometry for Multimodal Fusion"
+  authors:
+    - family-names: Wang
+      given-names: Yiwen
+    - family-names: Qin
+      given-names: Jiahao
+  year: 2026
+  notes: "Manuscript; arXiv identifier pending."
