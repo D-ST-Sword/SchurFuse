@@ -6,11 +6,22 @@
 
 **Yiwen Wang · Jiahao Qin**
 
-[Method](#method) · [Training](#training) · [Conditional Queries](#conditional-queries) · [Protocol](docs/protocol.md) · [Citation](#citation)
+[Datasets](#datasets) · [Method](#method) · [Training](#training) · [Conditional Queries](#conditional-queries) · [Protocol](docs/protocol.md) · [Citation](#citation)
 
 </div>
 
 The strongest standalone predictor need not provide the most useful correction to an existing judgment. SchurFuse combines three unimodal kernel predictors and one joint predictor in a learned error metric. Conditional innovation geometry separates the information supplied by an additional score from the signed correction it makes to an individual prediction.
+
+## Datasets
+
+| Dataset | Task | Official repository |
+| --- | --- | --- |
+| MUStARD++ | Multimodal sarcasm detection | [cfiltnlp/MUStARD_Plus_Plus](https://github.com/cfiltnlp/MUStARD_Plus_Plus) |
+| MUStARD | Original sarcasm protocol | [soujanyaporia/MUStARD](https://github.com/soujanyaporia/MUStARD) |
+| UR-FUNNY | Multimodal humor detection | [ROC-HCI/UR-FUNNY](https://github.com/ROC-HCI/UR-FUNNY) |
+| CH-SIMS | Chinese multimodal sentiment analysis | [thuiar/MMSA](https://github.com/thuiar/MMSA) |
+
+Follow each provider's download instructions and terms of use. Data are obtained from the providers; this repository supplies the model code and dataset entry points. Feature preparation and evaluation splits are described in the [protocol](docs/protocol.md).
 
 ## Method
 
@@ -48,7 +59,7 @@ Use prepared `.npz` files with aligned rows:
 | `target` | N | Signed task target |
 | `ids` | N | Unique example identifiers |
 
-Source datasets: [MUStARD++](https://github.com/cfiltnlp/MUStARD_Plus_Plus), [UR-FUNNY](https://github.com/ROC-HCI/UR-FUNNY), [CH-SIMS](https://github.com/thuiar/MMSA), and [original MUStARD](https://github.com/soujanyaporia/MUStARD). This repository contains SchurFuse code, tests, documentation and architecture artwork, not baseline implementations, datasets or checkpoints.
+The dataset links are listed [above](#datasets). This repository contains SchurFuse code, tests, documentation and architecture artwork; baseline implementations and checkpoints are not included.
 
 Use the manuscript's text encoders and data partitions. Acoustic and visual sequences are summarized by temporal mean and standard deviation, excluding padded frames. Training-only standardization and sample normalization are handled by the model. Binary targets are -1/+1; CH-SIMS uses continuous targets in [-1,1].
 
